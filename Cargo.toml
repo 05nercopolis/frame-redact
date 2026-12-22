@@ -1,0 +1,26 @@
+[package]
+name = "frame-redact"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.88"
+description = "Fail-closed, multi-monitor, DPI-aware screen and credential redaction engine for desktop and multimodal AI agents."
+repository = "https://github.com/05nercopolis/frame-redact"
+keywords = ["security", "privacy", "redaction", "windows", "ai-agents"]
+categories = ["command-line-utilities", "graphics", "security"]
+
+[lints.rust]
+unsafe_code = "deny"
+
+[lints.clippy]
+all = "deny"
+pedantic = "warn"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+[dev-dependencies]
+proptest = "1"
+tempfile = "3"
