@@ -1,9 +1,15 @@
+import { useEffect } from 'react'
 import { Docs, SecurityFooter } from './Docs'
 import { Studio } from './Studio'
 
 const REPO = 'https://github.com/05nercopolis/frame-redact'
 
 export function App() {
+  // The browser resolves #section before React has rendered it, so direct links need a second look.
+  useEffect(() => {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <>
       <a className="skip-link" href="#studio">Skip to the studio</a>
